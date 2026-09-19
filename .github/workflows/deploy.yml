@@ -29,6 +29,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_CARTO_KEY: ${{ secrets.CARTO_KEY }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5 # Vérifiez si v5 est dispo, sinon restez en v4

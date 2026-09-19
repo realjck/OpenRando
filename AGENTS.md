@@ -19,7 +19,8 @@
 - Icons: `lucide-react`
 - Deployed as a static site on GitHub Pages under the custom domain `openrando.pxly.fr` (root `base: '/'`, `CNAME` file)
 - App version comes from `package.json`, injected at build time via a Vite `define` (`__APP_VERSION__`) and shown in the info modal
-- All logic is client-only — no server, no API keys required
+- Client-only, no server. One build-time env var: `VITE_CARTO_KEY` (CARTO basemap key), read through `import.meta.env` in `App.tsx`
+- Local dev must be opened on `http://openrando.localhost:3000`, not `localhost:3000`: the CARTO key is restricted by HTTP referrer and `localhost` is not an allowed host (CARTO rejects hostnames without a dot)
 
 ## Project Structure
 
@@ -36,6 +37,9 @@ public/
 index.html              # HTML entry point
 vite.config.ts          # Vite config (base path, __APP_VERSION__ define, plugins, HMR)
 CNAME                   # Custom domain for GitHub Pages (openrando.pxly.fr)
+.env.example            # Documents VITE_CARTO_KEY (real key goes in .env.local, gitignored)
+src/vite-env.d.ts       # Vite client types for import.meta.env
+.github/workflows/deploy.yml   # Build and deploy to GitHub Pages
 ```
 
 ## Core Algorithms
@@ -103,6 +107,7 @@ The intention selector is a compact capsule button in the control panel. Clickin
 ## Build and Deployment
 
 ```bash
+npm run dev       # Dev server, open http://openrando.localhost:3000
 npm run lint      # TypeScript type-check
 npm run build     # Production build to dist/
 npm run preview   # Preview the production build locally
@@ -110,8 +115,11 @@ npm run preview   # Preview the production build locally
 
 The app is deployed to GitHub Pages via the `.github/` workflow, served on the custom domain `openrando.pxly.fr` (see `CNAME`). The `base` in `vite.config.ts` is `/`.
 
+`VITE_CARTO_KEY` is injected into the build step from the `CARTO_KEY` GitHub Actions repository secret. It is a public value once built (static site); the referrer restriction on the key, not secrecy, is what protects it.
+
 ## External Services
 
+- **CARTO basemaps**: dark raster tiles from `basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=...`. Requires an API key (free tier: 5M tile requests per calendar month) restricted by referrer to `openrando.pxly.fr` and `openrando.localhost`. With no key at all the tiles load but carry an "API Key Required" watermark; with a key used from an unauthorized host the request returns HTTP 403 and no tiles render.
 - **Overpass API**: used for map data (parking). No API key required. Four fallback mirrors are tried in sequence.
 - **Google Maps**: attractor and parking popups link to `https://www.google.com/maps/search/?api=1&query=lat,lon`
 - No other external APIs or analytics.
