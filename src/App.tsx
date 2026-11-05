@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { fetchQuantumNumbers, calculateAttractor, AttractorResult, IntentionType } from './services/quantumService';
-import { fetchMapData, ParkingPoint } from './services/mapDataService';
+import { fetchMapData, OverpassUnavailableError, ParkingPoint } from './services/mapDataService';
 
 declare const __APP_VERSION__: string;
 
@@ -320,7 +320,9 @@ export default function App() {
         setParkingSpots(withDistance.slice(0, 3));
       } catch (err) {
         console.error("Error fetching parking spots near attractor:", err);
-        setError("Failed to load parking spots. Please try again.");
+        setError(err instanceof OverpassUnavailableError
+          ? "Parking service is temporarily unavailable. Try again later."
+          : "Failed to load parking spots. Please try again.");
         setTimeout(() => setError(null), 5000);
       } finally {
         setLoadingParking(false);

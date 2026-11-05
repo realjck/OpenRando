@@ -66,7 +66,8 @@ src/vite-env.d.ts       # Vite client types for import.meta.env
 | `quest` | 768 | 60th percentile |
 
 ### Map Data (`mapDataService.ts`)
-- Queries the Overpass API (with fallback across 4 mirror instances) for `amenity=parking` nodes/ways
+- Queries 3 Overpass instances (one per operator) in parallel for `amenity=parking` nodes/ways; the first successful response wins and the others are aborted (30 s overall timeout)
+- Throws `OverpassUnavailableError` when every instance fails; the UI then shows a "temporarily unavailable" message
 - `fetchMapData(lat, lon, radius, signal?)` returns `ParkingPoint[]`
 - Parking spots: fetched around the attractor (1km radius) when toggled, top 3 closest shown
 
@@ -120,6 +121,6 @@ The app is deployed to GitHub Pages via the `.github/` workflow, served on the c
 ## External Services
 
 - **CARTO basemaps**: dark raster tiles from `basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=...`. Requires an API key (free tier: 5M tile requests per calendar month) restricted by referrer to `openrando.pxly.fr` and `openrando.localhost`. With no key at all the tiles load but carry an "API Key Required" watermark; with a key used from an unauthorized host the request returns HTTP 403 and no tiles render.
-- **Overpass API**: used for map data (parking). No API key required. Four fallback mirrors are tried in sequence.
+- **Overpass API**: used for map data (parking). No API key required. Free, keyless, worldwide instances only (`overpass-api.de`, `overpass.private.coffee`, `maps.mail.ru`), queried in parallel. Regional instances are excluded (an empty result outside their area would win the race). Public instances are often overloaded (502/504).
 - **Google Maps**: attractor and parking popups link to `https://www.google.com/maps/search/?api=1&query=lat,lon`
 - No other external APIs or analytics.
