@@ -14,7 +14,7 @@
 ## Technical Details
 
 - Built with React 19, TypeScript, Vite 6, Tailwind CSS v4
-- Map rendering: `react-leaflet` + Leaflet.js with a dark CARTO tile layer
+- Map rendering: `react-leaflet` + Leaflet.js with a CARTO voyager tile layer turned dark and violet by a CSS filter
 - Animations: `motion` (Motion for React)
 - Icons: `lucide-react`
 - Deployed as a static site on GitHub Pages under the custom domain `openrando.pxly.fr` (root `base: '/'`, `CNAME` file)
@@ -75,7 +75,7 @@ src/vite-env.d.ts       # Vite client types for import.meta.env
 - Dark theme throughout (`bg-zinc-900`, `bg-black`)
 - Accent purple `#8b5cf6` (purple-500): attractor marker, radius circle, KDE score badge, active travel-mode icon
 - Blue `#3b82f6` (blue-500): parking spots markers and toggle button
-- Map tile: CartoDB dark_all
+- Map tile: CARTO voyager, with a CSS `filter` on `.leaflet-tile-pane` in `index.css` (invert + violet hue) to get a violet-tinted dark map; only the tile pane is filtered so markers and the radius circle keep their colors
 - Travel-mode switch: a left/right toggle in the control panel, walking icon (custom SVG) on the left and car icon (`lucide` `Car`) on the right; the active mode's icon turns purple, the inactive one stays white. The parking FAB button uses a "P" square (`SquareParking`), matching its map marker
 
 ### Intention Colors
@@ -119,7 +119,7 @@ The app is deployed to GitHub Pages via the `.github/` workflow, served on the c
 
 ## External Services
 
-- **CARTO basemaps**: dark raster tiles from `basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=...`. Requires an API key (free tier: 5M tile requests per calendar month) restricted by referrer to `openrando.pxly.fr` and `openrando.localhost`. With no key at all the tiles load but carry an "API Key Required" watermark; with a key used from an unauthorized host the request returns HTTP 403 and no tiles render.
+- **CARTO basemaps**: raster tiles from `basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=...`. Requires an API key (free tier: 5M tile requests per calendar month) restricted by referrer to `openrando.pxly.fr` and `openrando.localhost`. With no key at all the tiles load but carry an "API Key Required" watermark; with a key used from an unauthorized host the request returns HTTP 403 and no tiles render.
 - **Overpass API**: used for map data (parking). No API key required. Four fallback mirrors are tried in sequence.
 - **Google Maps**: attractor and parking popups link to `https://www.google.com/maps/search/?api=1&query=lat,lon`
 - No other external APIs or analytics.
