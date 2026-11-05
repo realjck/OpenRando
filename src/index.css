@@ -24,6 +24,12 @@ body {
   background: #111 !important;
 }
 
+/* Turns the light CARTO voyager tiles into a violet-tinted dark map.
+   Only the tile pane is filtered, so markers and the radius circle keep their colors. */
+.leaflet-tile-pane {
+  filter: invert(1) grayscale(0.4) sepia(0.5) hue-rotate(215deg) saturate(1.6) brightness(1.1) contrast(1.15);
+}
+
 .leaflet-bar a {
   background-color: #1a1a1a !important;
   color: #fff !important;
