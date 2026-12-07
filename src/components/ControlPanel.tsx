@@ -32,10 +32,10 @@ export function ControlPanel({
 }: ControlPanelProps) {
   return (
     <div className="bg-zinc-900/90 backdrop-blur-xl p-5 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between gap-2 mb-4">
         <button
           onClick={onOpenIntentions}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all cursor-pointer hover:opacity-80 active:scale-95"
+          className="flex items-center gap-2 min-w-0 px-3 py-1.5 rounded-full border transition-all cursor-pointer hover:opacity-80 active:scale-95"
           style={{
             backgroundColor: `${intention.color}22`,
             borderColor: `${intention.color}55`,
@@ -51,7 +51,7 @@ export function ControlPanel({
           <ChevronDown className="w-3 h-3 shrink-0" style={{ color: intention.color }} />
         </button>
         <ModeSwitch mode={mode} setMode={setMode} />
-        <span className="text-sm font-bold text-purple-400">
+        <span className="shrink-0 text-sm font-bold text-purple-400">
           {mode === 'car' ? `${actualRadius / 1000}km` : `${actualRadius}m`}
         </span>
       </div>

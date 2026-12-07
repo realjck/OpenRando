@@ -6,7 +6,7 @@ import { WalkingIcon } from './icons';
 export function ModeSwitch({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
   const accent = '#8b5cf6';
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex shrink-0 items-center gap-2.5">
       <WalkingIcon className="w-5 h-5 transition-colors" style={{ color: mode === 'walk' ? accent : '#ffffff' }} />
       <button
         type="button"
