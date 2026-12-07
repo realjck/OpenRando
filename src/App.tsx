@@ -30,6 +30,7 @@ export default function App() {
   const [mode, setMode] = useState<Mode>('walk');
   const [radius, setRadius] = useState(1000); // Base (pedestrian) radius; car mode multiplies it
   const [attractor, setAttractor] = useState<AttractorResult | null>(null);
+  const [showAttractorCard, setShowAttractorCard] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showInfo, setShowInfo] = useState(false);
@@ -119,6 +120,7 @@ export default function App() {
       const quantumNumbers = await fetchQuantumNumbers(2048);
       const result = calculateAttractor(startPos[0], startPos[1], actualRadius, quantumNumbers, selectedIntention);
       setAttractor(result);
+      setShowAttractorCard(true);
     } catch (err) {
       console.error("Generation error:", err);
       setError("Error during generation. Please try again.");
@@ -127,8 +129,8 @@ export default function App() {
     }
   };
 
+  // Moving the start point keeps the current destination until the next generation
   const handleMapClick = (lat: number, lon: number) => {
-    if (attractor) return;
     setStartPos([lat, lon]);
   };
 
@@ -148,6 +150,7 @@ export default function App() {
           showParking={showParking}
           parkingSpots={parkingSpots}
           onMapClick={handleMapClick}
+          onAttractorClick={() => setShowAttractorCard(true)}
         />
 
         {/* Floating Action Buttons */}
@@ -180,7 +183,11 @@ export default function App() {
       {/* Bottom Controls */}
       <div className="absolute bottom-0 left-0 right-0 z-[1000] p-4 pointer-events-none">
         <div className="max-w-md mx-auto space-y-4">
-          <AttractorCard attractor={attractor} onClose={() => setAttractor(null)} />
+          <AttractorCard
+            attractor={attractor}
+            open={showAttractorCard}
+            onClose={() => setShowAttractorCard(false)}
+          />
           <ControlPanel
             intention={currentIntention}
             onOpenIntentions={() => setShowIntentionModal(true)}
