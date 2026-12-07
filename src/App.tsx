@@ -36,6 +36,7 @@ export default function App() {
   const [showInfo, setShowInfo] = useState(false);
   const [selectedIntention, setSelectedIntention] = useState<IntentionType>('attractor');
   const [showIntentionModal, setShowIntentionModal] = useState(false);
+  const [panelCollapsed, setPanelCollapsed] = useState(false);
 
   // Parking state
   const [showParking, setShowParking] = useState(false);
@@ -181,7 +182,7 @@ export default function App() {
       </div>
 
       {/* Bottom Controls */}
-      <div className="absolute bottom-0 left-0 right-0 z-[1000] p-4 pointer-events-none">
+      <div className="absolute bottom-0 left-0 right-0 z-[1000] p-4 pb-6 pointer-events-none">
         <div className="max-w-md mx-auto space-y-4">
           <AttractorCard
             attractor={attractor}
@@ -199,6 +200,8 @@ export default function App() {
             loading={loading}
             onGenerate={handleGenerate}
             error={error}
+            collapsed={panelCollapsed}
+            onToggleCollapsed={() => setPanelCollapsed(!panelCollapsed)}
           />
         </div>
       </div>

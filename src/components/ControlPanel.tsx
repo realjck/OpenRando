@@ -1,4 +1,4 @@
-import { RefreshCw, ChevronDown } from 'lucide-react';
+import { RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
 import type { IntentionMeta } from '../constants/intentions';
 import type { Mode } from '../constants/mode';
 import { ModeSwitch } from './ModeSwitch';
@@ -15,9 +15,14 @@ type ControlPanelProps = {
   loading: boolean;
   onGenerate: () => void;
   error: string | null;
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
 };
 
-/** Generation panel: intention capsule, travel mode, radius and generate button. */
+/**
+ * Generation panel: intention capsule, travel mode, radius and generate button.
+ * When collapsed, only a small "Tap to expand" pill is shown.
+ */
 export function ControlPanel({
   intention,
   onOpenIntentions,
@@ -29,10 +34,37 @@ export function ControlPanel({
   loading,
   onGenerate,
   error,
+  collapsed,
+  onToggleCollapsed,
 }: ControlPanelProps) {
+  if (collapsed) {
+    return (
+      <div className="flex justify-center">
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-zinc-900/60 backdrop-blur-md border border-purple-500/60 text-purple-400 font-medium shadow-lg pointer-events-auto cursor-pointer hover:bg-zinc-900/80 active:scale-95 transition-all"
+        >
+          Tap to expand
+          <ChevronUp className="w-5 h-5" />
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="bg-zinc-900/90 backdrop-blur-xl p-5 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto">
-      <div className="flex items-center justify-between gap-2 mb-4">
+    <div className="relative bg-zinc-900/90 backdrop-blur-xl p-5 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto">
+      <button
+        type="button"
+        onClick={onToggleCollapsed}
+        aria-label="Minimize panel"
+        className="absolute top-2.5 right-2.5 w-8 h-8 flex items-center justify-center rounded-full bg-black/20 hover:bg-black/40 border border-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+      >
+        <ChevronDown className="w-4 h-4" />
+      </button>
+
+      {/* Right padding leaves room for the minimize button */}
+      <div className="flex items-center justify-between gap-2 pr-8 mb-4">
         <button
           onClick={onOpenIntentions}
           className="flex items-center gap-2 min-w-0 px-3 py-1.5 rounded-full border transition-all cursor-pointer hover:opacity-80 active:scale-95"

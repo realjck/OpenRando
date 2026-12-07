@@ -14,6 +14,7 @@ export function AttractorCard({ attractor, open, onClose }: AttractorCardProps) 
     <AnimatePresence>
       {open && attractor && (
         <motion.div
+          layout="position"
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 20, opacity: 0 }}
