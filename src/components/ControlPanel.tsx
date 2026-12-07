@@ -61,7 +61,7 @@ export function ControlPanel({
       <button
         onClick={onGenerate}
         disabled={loading}
-        className={`w-full py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-all cursor-pointer ${loading
+        className={`w-full py-2.5 rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-all cursor-pointer ${loading
           ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
           : 'bg-white text-black hover:bg-zinc-200 active:scale-[0.98]'
           }`}
