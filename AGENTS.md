@@ -19,16 +19,34 @@
 - Icons: `lucide-react`
 - Deployed as a static site on GitHub Pages under the custom domain `openrando.pxly.fr` (root `base: '/'`, `CNAME` file)
 - App version comes from `package.json`, injected at build time via a Vite `define` (`__APP_VERSION__`) and shown in the info modal
-- Client-only, no server. One build-time env var: `VITE_CARTO_KEY` (CARTO basemap key), read through `import.meta.env` in `App.tsx`
+- Client-only, no server. One build-time env var: `VITE_CARTO_KEY` (CARTO basemap key), read through `import.meta.env` in `components/map/MapView.tsx`
 - Local dev must be opened on `http://openrando.localhost:3000`, not `localhost:3000`: the CARTO key is restricted by HTTP referrer and `localhost` is not an allowed host (CARTO rejects hostnames without a dot)
 
 ## Project Structure
 
 ```
 src/
-  App.tsx               # Single-page app: all UI, state, map, and event logic
+  App.tsx               # Root: holds all state and effects, assembles the components
   index.css             # Global styles (minimal, Tailwind entry point)
   main.tsx              # React entry point
+  constants/
+    intentions.ts       # INTENTIONS metadata (name, icon, color, description)
+    mode.ts             # Mode type and MODE_MULTIPLIER
+  components/
+    icons.tsx           # Custom SVG icons (GitHub, walking)
+    Header.tsx          # Logo and info button
+    ModeSwitch.tsx      # Walking/driving toggle
+    RadiusSlider.tsx    # Base radius slider
+    AttractorCard.tsx   # Generated destination card
+    ControlPanel.tsx    # Intention capsule, mode, radius, generate button, error
+    IntentionModal.tsx  # Intention bottom sheet with description tooltips
+    InfoModal.tsx       # About modal
+    map/
+      MapView.tsx       # MapContainer, tiles, circle and markers
+      markers.ts        # Leaflet divIcons (start, attractor, parking)
+      MapController.tsx # Recenters on the start point
+      MapClickHandler.tsx # Map click to set the start point
+      ZoomController.tsx  # Zoom adjustment on travel mode switch
   services/
     quantumService.ts   # CSPRNG random generation + KDE attractor calculation
     mapDataService.ts   # Overpass API calls for parking spots
@@ -100,7 +118,7 @@ The intention selector is a compact capsule button in the control panel. Clickin
 
 1. Use latest idiomatic React (hooks, `memo` for pure components, `useRef` for non-reactive state)
 2. Keep it simple — no over-engineering, no unnecessary abstraction
-3. Single-file UI (`App.tsx`) is intentional; do not split into many components unless truly warranted
+3. `App.tsx` owns the state; components in `components/` are presentational and receive state and callbacks as props (local UI-only state such as the intention tooltip may stay in the component)
 4. All coordinates in `[lat, lon]` order (Leaflet convention)
 5. No emojis in code or comments
 6. TypeScript strict mode, run `npm run lint` (`tsc --noEmit`) to type-check
