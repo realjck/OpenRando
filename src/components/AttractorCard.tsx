@@ -2,11 +2,17 @@ import { Navigation, ExternalLink, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { AttractorResult } from '../services/quantumService';
 
-/** Animated card showing the generated destination, rendered only when one exists. */
-export function AttractorCard({ attractor, onClose }: { attractor: AttractorResult | null; onClose: () => void }) {
+type AttractorCardProps = {
+  attractor: AttractorResult | null;
+  open: boolean;
+  onClose: () => void;
+};
+
+/** Animated card showing the generated destination, rendered only when one exists and is open. */
+export function AttractorCard({ attractor, open, onClose }: AttractorCardProps) {
   return (
     <AnimatePresence>
-      {attractor && (
+      {open && attractor && (
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

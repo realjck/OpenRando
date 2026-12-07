@@ -8,6 +8,7 @@
 - The user selects an Intention (one of 9 quantum generation strategies) before generating
 - The app generates a destination point based on Kernel Density Estimation applied to CSPRNG random points
 - Destination coordinates can be opened directly in Google Maps
+- Closing the destination card only hides it: the destination marker (and any parking spots) stays on the map, and tapping the marker reopens the card. A map click moves the start point but keeps the destination until the next generation
 - Optional overlay: the 3 closest parking spots to the generated destination (marker display)
 - The app runs entirely client-side, no backend, no user accounts, no persistence
 

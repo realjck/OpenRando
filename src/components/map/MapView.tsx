@@ -16,10 +16,20 @@ type MapViewProps = {
   showParking: boolean;
   parkingSpots: ParkingPoint[];
   onMapClick: (lat: number, lon: number) => void;
+  onAttractorClick: () => void;
 };
 
 /** Leaflet map with the start point, radius circle, attractor and parking markers. */
-export function MapView({ startPos, mode, radius, attractor, showParking, parkingSpots, onMapClick }: MapViewProps) {
+export function MapView({
+  startPos,
+  mode,
+  radius,
+  attractor,
+  showParking,
+  parkingSpots,
+  onMapClick,
+  onAttractorClick,
+}: MapViewProps) {
   return (
     <MapContainer
       center={startPos}
@@ -46,7 +56,11 @@ export function MapView({ startPos, mode, radius, attractor, showParking, parkin
       />
 
       {attractor && (
-        <Marker position={[attractor.lat, attractor.lon]} icon={attractorIcon} />
+        <Marker
+          position={[attractor.lat, attractor.lon]}
+          icon={attractorIcon}
+          eventHandlers={{ click: onAttractorClick }}
+        />
       )}
 
       {showParking && parkingSpots.map(spot => (
