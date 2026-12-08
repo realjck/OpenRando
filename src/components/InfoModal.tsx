@@ -31,7 +31,7 @@ export function InfoModal({ open, onClose }: { open: boolean; onClose: () => voi
                 OpenRando uses your device's native Cryptographically Secure Random Number Generator to create unique destination points.
               </p>
               <p>
-                The principle is to break your daily routine by guiding you toward areas of high "vibration", identified using a Kernel Density Estimation (KDE) computed from 512 random GPS points.
+                The principle is to break your daily routine by guiding you toward areas of high "vibration", identified using a Kernel Density Estimation (KDE) computed from 256 to 1024 random GPS points depending on the chosen intention.
               </p>
               <div className="bg-black/30 p-3 rounded-xl border border-white/5">
                 <p className="text-xs font-bold text-purple-400 uppercase mb-1">How to use:</p>
