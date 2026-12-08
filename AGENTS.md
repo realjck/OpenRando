@@ -10,7 +10,7 @@
 - Destination coordinates can be opened directly in Google Maps
 - Closing the destination card only hides it: the destination marker (and any parking spots) stays on the map, and tapping the marker reopens the card. A map click moves the start point but keeps the destination until the next generation
 - The generation panel can be minimized into a "Tap to expand" pill (chevron button in its top-right corner); the destination card stays stacked on top of it
-- Immersive mode: an eye toggle in the top-right corner hides every overlay (header, floating buttons, panels) and leaves only the map, its markers and the attribution (CARTO requires the credit to stay visible). In immersive mode a map click does nothing; tapping the destination marker leaves immersive mode and opens the destination card. The info modal opens from the logo
+- Immersive mode: an eye toggle in the top-right corner hides every overlay (header, floating buttons, panels) and leaves only the map, its markers and the attribution (CARTO requires the credit to stay visible). In immersive mode a map click does nothing; tapping the destination marker leaves immersive mode and opens the destination card. The info modal opens from the logo, marked by a small info icon at the top-right of its square; it scrolls when it does not fit the screen
 - Optional overlay: the 3 closest parking spots to the generated destination (marker display)
 - The app runs entirely client-side, no backend, no user accounts, no persistence
 
