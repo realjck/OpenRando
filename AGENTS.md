@@ -9,6 +9,8 @@
 - The app generates a destination point based on Kernel Density Estimation applied to CSPRNG random points
 - Destination coordinates can be opened directly in Google Maps
 - Closing the destination card only hides it: the destination marker (and any parking spots) stays on the map, and tapping the marker reopens the card. A map click moves the start point but keeps the destination until the next generation
+- The generation panel can be minimized into a "Tap to expand" pill (chevron button in its top-right corner); the destination card stays stacked on top of it
+- Immersive mode: an eye toggle in the top-right corner hides every overlay (header, floating buttons, panels) and leaves only the map, its markers and the attribution (CARTO requires the credit to stay visible). In immersive mode a map click does nothing; tapping the destination marker leaves immersive mode and opens the destination card. The info modal opens from the logo
 - Optional overlay: the 3 closest parking spots to the generated destination (marker display)
 - The app runs entirely client-side, no backend, no user accounts, no persistence
 
@@ -34,8 +36,9 @@ src/
     intentions.ts       # INTENTIONS metadata (name, icon, color, description)
     mode.ts             # Mode type and MODE_MULTIPLIER
   components/
-    icons.tsx           # Custom SVG icons (GitHub, walking)
-    Header.tsx          # Logo and info button
+    icons.tsx           # Custom SVG icons (GitHub, eye, walking)
+    Header.tsx          # Logo (opens the info modal)
+    ImmersiveToggle.tsx # Eye button toggling immersive mode
     ModeSwitch.tsx      # Walking/driving toggle
     RadiusSlider.tsx    # Base radius slider
     AttractorCard.tsx   # Generated destination card
@@ -97,6 +100,7 @@ src/vite-env.d.ts       # Vite client types for import.meta.env
 - Blue `#3b82f6` (blue-500): parking spots markers and toggle button
 - Map tile: CARTO voyager, with a CSS `filter` on `.leaflet-tile-pane` in `index.css` (invert + violet hue) to get a violet-tinted dark map; only the tile pane is filtered so markers and the radius circle keep their colors
 - Travel-mode switch: a left/right toggle in the control panel, walking icon (custom SVG) on the left and car icon (`lucide` `Car`) on the right; the active mode's icon turns purple, the inactive one stays white. The parking FAB button uses a "P" square (`SquareParking`), matching its map marker
+- Immersive toggle: a 48px round button in the top-right corner with a filled eye icon (custom SVG); inactive it matches the floating buttons (translucent white), active it gets a purple `border-purple-500` ring
 
 ### Intention Colors
 Each intention has its own accent color used in the capsule button and modal:
