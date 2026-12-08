@@ -14,30 +14,32 @@ export function AttractorCard({ attractor, open, onClose }: AttractorCardProps) 
     <AnimatePresence>
       {open && attractor && (
         <motion.div
+          layout="position"
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 20, opacity: 0 }}
-          className="bg-zinc-900/90 backdrop-blur-xl p-4 rounded-2xl border border-purple-500/30 shadow-2xl pointer-events-auto"
+          className="relative bg-zinc-900/90 backdrop-blur-xl p-4 rounded-2xl border border-purple-500/30 shadow-2xl pointer-events-auto"
         >
-          <div className="flex items-center justify-between mb-4 bg-black/40 p-2.5 rounded-xl border border-white/5 gap-3">
-            <div className="flex flex-col gap-0.5 min-w-0">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-purple-400 truncate">Destination Found</span>
-              <div className="text-xs sm:text-sm text-zinc-300 flex items-center flex-wrap gap-1">
-                <span className="font-bold text-white">Quantum Attractor :</span>
-                <span className="font-mono">{attractor.lat.toFixed(5)}, {attractor.lon.toFixed(5)}</span>
-              </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute top-2.5 right-2.5 w-8 h-8 flex items-center justify-center rounded-full bg-black/20 hover:bg-black/40 border border-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          {/* Right padding leaves room for the close button */}
+          <div className="flex items-center gap-2 pr-8 mb-1">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-purple-400 truncate">Destination Found</span>
+            <div className="shrink-0 bg-purple-500/20 px-1.5 py-0.5 rounded text-[10px] font-mono text-purple-300 border border-purple-500/30">
+              ★ {attractor.densityScore.toFixed(2)}
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="bg-purple-500/20 px-1.5 py-0.5 rounded text-[10px] font-mono text-purple-300 border border-purple-500/30">
-                ★ {attractor.densityScore.toFixed(2)}
-              </div>
-              <button
-                onClick={onClose}
-                className="w-6 h-6 flex items-center justify-center bg-black/20 hover:bg-black/40 rounded-full text-zinc-400 hover:text-white transition-colors border border-white/5 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
+          </div>
+
+          <div className="mb-4 text-xs sm:text-sm text-zinc-300 truncate">
+            <span className="font-bold text-white">Quantum Attractor :</span>{' '}
+            <span className="font-mono">{attractor.lat.toFixed(5)}, {attractor.lon.toFixed(5)}</span>
           </div>
 
           <a
